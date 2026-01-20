@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Login | Seven Sibbls - Seven Siblings</title>
+  <meta name="description" content="Member login for Seven Siblings. Access exclusive content and manage your profile.">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    .member-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+      padding: 20px;
+    }
+
+    .login-box {
+      background: white;
+      border: 2px solid #e0e7ff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(37, 99, 235, 0.15);
+      max-width: 400px;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      animation: slideInUp 0.6s ease;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-box h2 {
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .login-box p {
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #0b1220;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      padding: 14px 16px;
+      border: 2px solid #e0e7ff;
+      border-radius: 12px;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      color: #0b1220;
+    }
+
+    .form-group input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .form-group input:focus {
+      border-color: #2563eb;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.02), rgba(96, 165, 250, 0.02));
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .login-btn {
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+    }
+
+    .login-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      color: #e63946;
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+      background: #ffe5e5;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .success-msg {
+      color: #06a94d;
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+      background: #e5ffe5;
+      border-radius: 8px;
+      display: none;
+      animation: slideInUp 0.6s ease;
+    }
+
+    .member-dashboard {
+      display: none;
+      text-align: center;
+    }
+
+    .member-dashboard.show {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .member-greeting {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0b1220;
+      margin-bottom: 20px;
+    }
+
+    .member-info {
+      background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+      border-left: 4px solid #2563eb;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .member-info p {
+      color: #475569;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .member-info b {
+      color: #0b1220;
+    }
+
+    .logout-btn {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+    }
+
+    .members-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .member-card {
+      background: white;
+      border: 2px solid #e0e7ff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    }
+
+    .member-card h4 {
+      font-size: 14px;
+      color: #0b1220;
+      margin-bottom: 8px;
+    }
+
+    .member-card p {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      color: white;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .back-to-home {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .back-to-home a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .back-to-home a:hover {
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body style="background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%); min-height: 100vh;">
+
+  <div class="member-container">
+    <div class="login-box">
+      <!-- Login Form -->
+      <div class="login-form-container">
+        <h2>🔐 Member Login</h2>
+        <p>Access exclusive content from Seven Siblings</p>
+        
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="success-msg" id="successMsg"></div>
+
+        <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required />
+          </div>
+
+          <button type="submit" class="login-btn">🔓 Login</button>
+        </form>
+      </div>
+
+      <!-- Member Dashboard -->
+      <div class="member-dashboard" id="dashboard">
+        <div class="member-greeting">
+          Welcome, <span id="memberName">Ajay</span>! 👋
+        </div>
+
+        <div class="member-info">
+          <p><b>Status:</b> ✅ Logged In</p>
+          <p><b>Role:</b> Co-Founder • Web Developer</p>
+          <p><b>Member Since:</b> <span id="joinDate"></span></p>
+          <p><b>Access Level:</b> Administrator</p>
+        </div>
+
+        <div style="margin: 20px 0;">
+          <h3 style="color: #0b1220; margin-bottom: 16px;">Seven Siblings Team</h3>
+          <div class="members-list">
+            <div class="member-card">
+              <h4>👨‍💻 Ajay (AJ)</h4>
+              <p>Web Developer</p>
+              <div class="brand-badge">Blue Code</div>
+              <div class="brand-badge">Seven Sibbls</div>
+            </div>
+
+            <div class="member-card">
+              <h4>💧 Daksh</h4>
+              <p>Business Manager</p>
+              <div class="brand-badge">Aqua PhD</div>
+            </div>
+
+            <div class="member-card">
+              <h4>👥 Sibling 3</h4>
+              <p>Coming Soon</p>
+              <div class="brand-badge">TBA</div>
+            </div>
+
+            <div class="member-card">
+              <h4>👥 Sibling 4</h4>
+              <p>Coming Soon</p>
+              <div class="brand-badge">TBA</div>
+            </div>
+
+            <div class="member-card">
+              <h4>👥 Sibling 5</h4>
+              <p>Coming Soon</p>
+              <div class="brand-badge">TBA</div>
+            </div>
+
+            <div class="member-card">
+              <h4>👥 Sibling 6</h4>
+              <p>Coming Soon</p>
+              <div class="brand-badge">TBA</div>
+            </div>
+
+            <div class="member-card">
+              <h4>👥 Sibling 7</h4>
+              <p>Coming Soon</p>
+              <div class="brand-badge">TBA</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="logout-btn" onclick="handleLogout()">🔒 Logout</button>
+
+        <div class="back-to-home">
+          <a href="index.html">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set join date
+    document.getElementById('joinDate').innerText = new Date().toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+
+    // Get credentials from environment variables or use defaults
+    const VALID_USERNAME = import.meta.env?.VITE_LOGIN_USERNAME || 'ajay';
+    const VALID_PASSWORD = import.meta.env?.VITE_LOGIN_PASSWORD || 'ajay2266';
+
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const successMsg = document.getElementById('successMsg');
+
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      // Validate credentials
+      if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+        // Store in session storage
+        sessionStorage.setItem('memberLoggedIn', 'true');
+        sessionStorage.setItem('memberName', username);
+
+        // Show success message
+        successMsg.innerText = '✅ Login successful! Redirecting...';
+        successMsg.style.display = 'block';
+
+        // Hide form and show dashboard
+        setTimeout(() => {
+          document.querySelector('.login-form-container').style.display = 'none';
+          document.getElementById('dashboard').classList.add('show');
+          document.getElementById('memberName').innerText = username.charAt(0).toUpperCase() + username.slice(1);
+        }, 800);
+      } else {
+        // Show error message
+        errorMsg.innerText = '❌ Invalid username or password. Try: ajay / ajay2266';
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('memberLoggedIn');
+      sessionStorage.removeItem('memberName');
+      
+      // Reset form
+      document.getElementById('loginForm').reset();
+      document.querySelector('.login-form-container').style.display = 'block';
+      document.getElementById('dashboard').classList.remove('show');
+      
+      // Clear error/success messages
+      document.getElementById('errorMsg').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'none';
+
+      // Show logout message
+      const successMsg = document.getElementById('successMsg');
+      successMsg.innerText = '👋 You have been logged out successfully!';
+      successMsg.style.display = 'block';
+
+      setTimeout(() => {
+        successMsg.style.display = 'none';
+      }, 3000);
+    }
+
+    // Check if already logged in on page load
+    window.addEventListener('load', () => {
+      const isLoggedIn = sessionStorage.getItem('memberLoggedIn');
+      const memberName = sessionStorage.getItem('memberName');
+
+      if (isLoggedIn === 'true') {
+        document.querySelector('.login-form-container').style.display = 'none';
+        document.getElementById('dashboard').classList.add('show');
+        document.getElementById('memberName').innerText = memberName.charAt(0).toUpperCase() + memberName.slice(1);
+      }
+    });
+  </script>
+
+</body>
+</html>

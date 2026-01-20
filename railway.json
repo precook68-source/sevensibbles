@@ -1,0 +1,29 @@
+{
+  "name": "seven-sibbls",
+  "description": "Professional Portfolio - Blue Code • Seven Sibbls • Aqua PhD",
+  "builder": "nixpacks",
+  "buildCommand": "npm install && npm run build",
+  "startCommand": "npm start",
+  "variables": {
+    "VITE_SUPABASE_URL": {
+      "description": "Supabase Project URL",
+      "value": "https://your-project.supabase.co"
+    },
+    "VITE_SUPABASE_ANON_KEY": {
+      "description": "Supabase Anonymous Key",
+      "value": "your-anon-key"
+    },
+    "VITE_LOGIN_USERNAME": {
+      "description": "Member Login Username",
+      "value": "ajay"
+    },
+    "VITE_LOGIN_PASSWORD": {
+      "description": "Member Login Password",
+      "value": "ajay2266"
+    }
+  },
+  "healthCheckPath": "/index.html",
+  "enviromentVariables": {
+    "NODE_ENV": "production"
+  }
+}
